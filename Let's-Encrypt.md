@@ -5,7 +5,40 @@
 - A working Let's Encrypt setup. With certificate generation/renewals provided elsewhere.
    - Let's Encrypt's getting started guide are great: [Getting started](https://letsencrypt.org/getting-started/)
 
-Read up on how certificate renewal works and about the `pree/post-hooks` here: [renewing-certificates](https://certbot.eff.org/docs/using.html#renewing-certificates) 
+Read up on how certificate renewal works and about the `pree/post-hooks` here: [renewing-certificates](https://certbot.eff.org/docs/using.html#renewing-certificates)
+
+### Configure sys-API / Dropwizard
+
+First, we'll edit our `configuration.yml` to add HTTPS and only allow connections to the admin interface over localhost. The `<password>` here is a generated long password.
+
+Then we need to edit our configuration file to enable HTTPS
+```yaml
+server:
+  applicationContextPath: /v1
+  applicationConnectors:
+    - type: http
+      port: 8080
+    - type: https
+      port: 8443
+      keyStorePath: ./cert/keystorewww.jks
+      keyStorePassword: <password>
+      validateCerts: false
+      validatePeers: false
+  adminConnectors:
+    - type: http
+      port: 8081
+      bindHost: 127.0.0.1
+```
+
+### Add certbot deploy hook
+Deploy hooks are run only after a full successful renewal process, unlike post hooks who are ran after each and every certificates renewal in the current session.
+
+Create a bash file in `/etc/letsencrypt/renewal-hooks/deploy` named `renewal_post_hook.sh`.
+as root user
+`$ touch /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`
+`$ nano /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`
+
+paste the content below and edit the script according to your environment.
 
 ```bash
 #!/bin/bash
@@ -55,23 +88,17 @@ if [[ "${CODE}" != "200" ]]; then
 fi
 ```
 
-Then we need to edit our configuration file to enable HTTPS
-```yaml
-server:
-  applicationContextPath: /v1
-  applicationConnectors:
-    - type: http
-      port: 8080
-    - type: https
-      port: 8443
-      keyStorePath: ./cert/keystorewww.jks
-      keyStorePassword: <password>
-      validateCerts: false
-      validatePeers: false
-  adminConnectors:
-    - type: http
-      port: 8081
-      bindHost: 127.0.0.1
-```
+### Add cron job
+Next we can add a cron job that renews all certs every monday at 02:30 (am).
+
+as super user
+`crontab -e`
+Since it was the first time I had run cron on my system I had to choose between vim or nano. I chose nano as it's easier to use.
+Then add a new line and paste this:
+`30 2 * * 1 certbot renew -nq --deploy-hook /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`
+
+`n` option means that it will not ask for user input and `q` means quite everything that's not an error.
 
 All done! You should now be able to use sys-API over HTTPS on port 8443
+
+Most of this guide is based on [nbsoftsolutions: Dropwizard 1.1 and lets encrypt with no downtime](https://nbsoftsolutions.com/blog/dropwizard-1-1-and-lets-encrypt-with-no-downtime)
