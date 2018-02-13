@@ -33,12 +33,12 @@ server:
 ### Add certbot deploy hook
 Deploy hooks are run only after a full successful renewal process, unlike post hooks who are ran after each and every certificates renewal in the current session.
 
-Create a bash file in `/etc/letsencrypt/renewal-hooks/deploy` named `renewal_post_hook.sh`.
-as root user
-`$ touch /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`
+Create a bash file in `/etc/letsencrypt/renewal-hooks/deploy` named `renewal_post_hook.sh`.<br>
+as root user:<br>
+`$ touch /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`<br>
 `$ nano /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`
 
-paste the content below and edit the four variables sys_api_dir, lets_encrypt_cert_dir, password and admin_port according to your environment.
+paste the content below and edit the four variables `sys_api_dir`, `lets_encrypt_cert_dir`, `password` and `admin_port` according to your environment.
 
 ```bash
 #!/bin/bash
