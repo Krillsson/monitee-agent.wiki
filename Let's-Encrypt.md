@@ -5,15 +5,7 @@
 - A working Let's Encrypt setup. With certificate generation/renewals provided elsewhere.
    - Let's Encrypt's getting started guide are great: [Getting started](https://letsencrypt.org/getting-started/)
 
-Start of by preparing a directory inside your sys-API installation
-
-`$ mkdir -p <sys-API install dir>/cert/temp`
-
-Export a *.p12* from your Lets's Encrypt cert.
-
-`<domain name>` = your domain name that you previously created a cert for <br>
-`<password>` = a strong password <br>
-`<sys-API install dir>` = directory where you run sys-API (~/sys-api) <br>
+Read up on how certificate renewal works and about the `pree/post-hooks` here: [renewing-certificates](https://certbot.eff.org/docs/using.html#renewing-certificates) 
 
 ```bash
 #!/bin/bash
