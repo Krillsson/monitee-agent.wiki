@@ -38,7 +38,7 @@ as root user
 `$ touch /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`
 `$ nano /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`
 
-paste the content below and edit the script according to your environment.
+paste the content below and edit the four variables sys_api_dir, lets_encrypt_cert_dir, password and admin_port according to your environment.
 
 ```bash
 #!/bin/bash
@@ -87,6 +87,8 @@ if [[ "${CODE}" != "200" ]]; then
   echo "On no did not renew cert!"
 fi
 ```
+
+Now try to run the script and see if it runs successfully. It should not print any output if it does.
 
 ### Add cron job
 Next we can add a cron job that renews all certs every monday at 02:30 (am).
