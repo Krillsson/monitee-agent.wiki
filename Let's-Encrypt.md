@@ -95,7 +95,6 @@ Next we can add a cron job that renews all certs every monday at 02:30 (am).
 
 as super user<br>
 `$ crontab -e`<br>
-Since it was the first time I had run cron on my system I had to choose between vim or nano. I chose nano as it's easier to use.<br>
 Then add a new line and paste this:<br>
 `30 2 * * 1 certbot renew -nq --deploy-hook /etc/letsencrypt/renewal-hooks/deploy/renewal_post_hook.sh`
 
